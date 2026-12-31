@@ -212,7 +212,74 @@ Example red-team summary response:
 }
 ```
 
-## Planned Endpoint Modules (Phase 7+)
+### Model Comparisons & Statistical Analysis (`/api/v1/comparisons`)
+> **JSON Safety & Test Selection Rules:**
+> - Non-finite floats (`NaN`, `Infinity`, `-Infinity`) are always sanitized to `null` before persistence or serialization.
+> - Sample variance uses Bessel's correction (`ddof=1`) when `n >= 2`; returns `null` when `n < 2`.
+> - When `baseline` and `candidate` share at least 2 overlapping `dataset_item_id`s for a metric, **paired** tests are used (`paired_ttest` or `wilcoxon`). Otherwise, **unpaired** tests are used (`welch_ttest` with `equal_var=False` or `mannwhitney_u`).
+> - With `test_preference="auto"`, Shapiro-Wilk normality checks (`3 <= n <= 5000`) select parametric tests when normal (`p >= 0.05`) and non-parametric tests otherwise.
 
-- `/comparisons`
+| Method | Path | Query Params / Body | Status |
+|--------|------|---------------------|--------|
+| `POST` | `/api/v1/comparisons/experiments/{experiment_id}` | `CompareModelsRequest` JSON (`baseline_model_id`, `candidate_model_id`, `alpha=0.05`, `test_preference="auto"`) | `200` / `400` / `404` |
+| `GET` | `/api/v1/comparisons/experiments/{experiment_id}` | `limit`, `offset`, `metric_name` | `200` / `404` |
+| `GET` | `/api/v1/comparisons/experiments/{experiment_id}/leaderboard` | — (Pandas-aggregated ranking combining benchmark, red-team defense pass rate, and median/p95 latency) | `200` / `404` |
+| `GET` | `/api/v1/comparisons/experiments/{experiment_id}/distributions` | optional `metric_name` (Plotly-ready per-model score arrays, variance, IQR, and 95% CIs) | `200` / `404` |
+
+### Example Comparison Request & Responses
+```bash
+# Compute & persist paired/unpaired statistical comparisons
+curl -X POST http://localhost:8000/api/v1/comparisons/experiments/<EXPERIMENT_ID> \
+  -H "Content-Type: application/json" \
+  -d '{
+    "baseline_model_id": "<BASELINE_MODEL_ID>",
+    "candidate_model_id": "<CANDIDATE_MODEL_ID>",
+    "alpha": 0.05,
+    "test_preference": "auto"
+  }'
+
+# Ranked multi-model leaderboard
+curl http://localhost:8000/api/v1/comparisons/experiments/<EXPERIMENT_ID>/leaderboard
+
+# Plotly-ready score distributions for box/violin/bar charts
+curl "http://localhost:8000/api/v1/comparisons/experiments/<EXPERIMENT_ID>/distributions?metric_name=accuracy"
+```
+
+Example comparison response item:
+```json
+{
+  "id": "00000000-0000-0000-0000-000000000010",
+  "experiment_id": "00000000-0000-0000-0000-000000000000",
+  "baseline_model_id": "00000000-0000-0000-0000-000000000001",
+  "candidate_model_id": "00000000-0000-0000-0000-000000000002",
+  "metric_name": "accuracy",
+  "sample_size": 6,
+  "baseline_mean": 0.5117,
+  "candidate_mean": 0.8167,
+  "baseline_variance": 0.0006,
+  "candidate_variance": 0.0007,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "stat_test_name": "paired_ttest",
+  "p_value": 0.00001,
+  "is_significant": true,
+  "summary_json": {
+    "paired": true,
+    "alpha": 0.05,
+    "test_statistic": 49.2,
+    "delta_mean": 0.305,
+    "cohens_d": 20.1,
+    "winner": "candidate",
+    "interpretation": "Candidate outperformed baseline (+0.305, p=1e-05, statistically significant at alpha=0.05 via paired_ttest).",
+    "ci_95": {
+      "baseline": [0.486, 0.537],
+      "candidate": [0.789, 0.844]
+    }
+  }
+}
+```
+
+## Planned Endpoint Modules (Phase 8+)
+
 - `/reports`
