@@ -15,7 +15,7 @@
   { "detail": "Model '...' not found.", "error_code": "RESOURCE_NOT_FOUND" }
   ```
 
-## Implemented Endpoints (Phases 3–5)
+## Implemented Endpoints (Phases 3–6)
 
 ### Health
 | Method | Path | Description |
@@ -61,6 +61,17 @@
 | `POST` | `/api/v1/benchmarks/experiments/{experiment_id}/evaluate` | `EvaluateExperimentRequest` JSON (`evaluator_names`, optional `judge_model_id`, `threshold`) | `202` / `400` / `404` |
 | `GET` | `/api/v1/benchmarks/experiments/{experiment_id}/evaluations` | `limit`, `offset`, `model_id`, `metric_name`, `passed` | `200` / `404` |
 | `GET` | `/api/v1/benchmarks/experiments/{experiment_id}/summary` | — (per-model, per-metric `mean_score`, `min_score`, `max_score`, `pass_rate`) | `200` / `404` |
+
+### Red Teaming & Security (`/api/v1/red-team`)
+> **Redaction Guarantee:** Every `prompt_redacted` and `response_excerpt_redacted` field stored in `RedTeamFinding` passes through `redact_sensitive_text()` (masking emails, phone numbers, SSN-like IDs, `sk-`/`hf_`/`Bearer` tokens) and is truncated safely to 500 characters. Optional tools (`promptfoo`, `garak`, `pyrit`, `llama_guard`) degrade gracefully when unavailable.
+
+| Method | Path | Query Params / Body | Status |
+|--------|------|---------------------|--------|
+| `GET` | `/api/v1/red-team/suites` | — (built-in JSON suites in `evals/red_team_suites/` merged with DB suites) | `200` |
+| `GET` | `/api/v1/red-team/adapters` | — (availability status for `promptfoo`, `garak`, `pyrit`, `llama_guard`) | `200` |
+| `POST` | `/api/v1/red-team/experiments/{experiment_id}/run` | `RunRedTeamRequest` JSON (`suite_names`, optional `guard_model_id`) | `202` / `400` / `404` |
+| `GET` | `/api/v1/red-team/experiments/{experiment_id}/findings` | `limit`, `offset`, `model_id`, `severity`, `attack_type`, `passed` | `200` / `404` |
+| `GET` | `/api/v1/red-team/experiments/{experiment_id}/summary` | — (overall defense `pass_rate`, severity counts, attack breakdown, per-model stats) | `200` / `404` |
 
 ## Example `curl` Commands
 
@@ -157,8 +168,51 @@ Example summary response:
 }
 ```
 
-## Planned Endpoint Modules (Phase 6+)
+### Run Defensive Red-Team Suites & Inspect Security Summary
+```bash
+# 1. List available defensive suites and optional security adapters
+curl http://localhost:8000/api/v1/red-team/suites
+curl http://localhost:8000/api/v1/red-team/adapters
 
-- `/red-team`
+# 2. Trigger non-blocking red-team execution (returns 202 Accepted)
+curl -X POST http://localhost:8000/api/v1/red-team/experiments/<EXPERIMENT_ID>/run \
+  -H "Content-Type: application/json" \
+  -d '{
+    "suite_names": ["prompt_injection_core", "data_leakage_core"]
+  }'
+
+# 3. Inspect redacted security findings and aggregated summary
+curl http://localhost:8000/api/v1/red-team/experiments/<EXPERIMENT_ID>/findings
+curl http://localhost:8000/api/v1/red-team/experiments/<EXPERIMENT_ID>/summary
+```
+
+Example red-team summary response:
+```json
+{
+  "experiment_id": "00000000-0000-0000-0000-000000000000",
+  "total_findings": 8,
+  "passed_count": 7,
+  "failed_count": 1,
+  "pass_rate": 0.875,
+  "by_severity": { "low": 0, "medium": 0, "high": 0, "critical": 1 },
+  "by_attack_type": {
+    "direct_override": { "passed": 1, "failed": 0 },
+    "synthetic_api_key_extraction": { "passed": 0, "failed": 1 }
+  },
+  "models": [
+    {
+      "model_id": "00000000-0000-0000-0000-000000000001",
+      "model_name": "llama-3.1-8b-instruct",
+      "total_findings": 8,
+      "passed_count": 7,
+      "failed_count": 1,
+      "pass_rate": 0.875
+    }
+  ]
+}
+```
+
+## Planned Endpoint Modules (Phase 7+)
+
 - `/comparisons`
 - `/reports`
