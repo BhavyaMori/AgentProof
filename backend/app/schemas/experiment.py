@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from app.models.enums import ExperimentStatus, ExperimentType, RunStatus
 from app.schemas.common import ORMBaseModel
@@ -53,9 +53,41 @@ class ExperimentBase(BaseModel):
 
 
 class ExperimentCreate(ExperimentBase):
-    """Payload to create a new experiment."""
+    """Payload to create a new experiment against a dataset or ad-hoc prompts."""
 
-    model_ids: list[UUID] = Field(default_factory=list)
+    model_ids: list[UUID] = Field(..., min_length=1)
+    model_roles: dict[UUID, ExperimentModelRole] | None = None
+    prompts: list[str] | None = None
+
+    @field_validator("model_ids")
+    @classmethod
+    def deduplicate_model_ids(cls, value: list[UUID]) -> list[UUID]:
+        unique = list(dict.fromkeys(value))
+        if not unique:
+            raise ValueError("At least one model_id is required.")
+        return unique
+
+    @field_validator("prompts")
+    @classmethod
+    def validate_prompts(cls, value: list[str] | None) -> list[str] | None:
+        if value is None:
+            return None
+        cleaned = [prompt.strip() for prompt in value if prompt and prompt.strip()]
+        if not cleaned:
+            raise ValueError("Prompts list must contain at least one non-empty prompt.")
+        return cleaned
+
+    @model_validator(mode="after")
+    def require_dataset_or_prompts(self) -> "ExperimentCreate":
+        config_prompts = (
+            self.config_json.get("prompts") if isinstance(self.config_json, dict) else None
+        )
+        has_config_prompts = isinstance(config_prompts, list) and any(
+            isinstance(p, str) and p.strip() for p in config_prompts
+        )
+        if self.dataset_id is None and not self.prompts and not has_config_prompts:
+            raise ValueError("Either 'dataset_id' or a non-empty 'prompts' list is required.")
+        return self
 
 
 class ExperimentUpdate(BaseModel):
@@ -81,6 +113,31 @@ class ExperimentRead(ExperimentBase, ORMBaseModel):
     error_message: str | None = None
     created_at: datetime
     updated_at: datetime
+
+
+class ExperimentRunCounts(BaseModel):
+    """Aggregated run status counts for an experiment."""
+
+    pending: int = Field(default=0, ge=0)
+    running: int = Field(default=0, ge=0)
+    completed: int = Field(default=0, ge=0)
+    failed: int = Field(default=0, ge=0)
+    total: int = Field(default=0, ge=0)
+
+
+class ExperimentDetailRead(ExperimentRead):
+    """Detailed experiment response including linked models and run status counts."""
+
+    models: list[ExperimentModelRead] = Field(default_factory=list)
+    run_counts: ExperimentRunCounts = Field(default_factory=ExperimentRunCounts)
+
+
+class ExperimentDispatchResponse(BaseModel):
+    """Response returned with HTTP 202 when an experiment run is queued."""
+
+    experiment_id: UUID
+    status: ExperimentStatus
+    message: str
 
 
 class ExperimentRunBase(BaseModel):
