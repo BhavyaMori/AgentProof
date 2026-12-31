@@ -15,7 +15,7 @@
   { "detail": "Model '...' not found.", "error_code": "RESOURCE_NOT_FOUND" }
   ```
 
-## Implemented Endpoints (Phases 3–4)
+## Implemented Endpoints (Phases 3–5)
 
 ### Health
 | Method | Path | Description |
@@ -51,6 +51,16 @@
 | `POST` | `/api/v1/experiments/{experiment_id}/cancel` | — | `200` / `404` / `409` |
 | `GET` | `/api/v1/experiments/{experiment_id}/runs` | `limit`, `offset`, `model_id`, `status` | `200` / `404` |
 | `DELETE` | `/api/v1/experiments/{experiment_id}` | — | `204` / `404` |
+
+### Benchmarks & Evaluation (`/api/v1/benchmarks`)
+> **Metric Direction Convention:** All scores persisted in `EvaluationResult.score` are normalized to **`[0.0, 1.0]` where higher is always better** (for `hallucination`, `1.0` = fully grounded / no hallucination, `0.0` = severely hallucinated).
+
+| Method | Path | Query Params / Body | Status |
+|--------|------|---------------------|--------|
+| `GET` | `/api/v1/benchmarks/evaluators` | — (lists built-in evaluators & `inspect-ai`/`lm-eval` availability) | `200` |
+| `POST` | `/api/v1/benchmarks/experiments/{experiment_id}/evaluate` | `EvaluateExperimentRequest` JSON (`evaluator_names`, optional `judge_model_id`, `threshold`) | `202` / `400` / `404` |
+| `GET` | `/api/v1/benchmarks/experiments/{experiment_id}/evaluations` | `limit`, `offset`, `model_id`, `metric_name`, `passed` | `200` / `404` |
+| `GET` | `/api/v1/benchmarks/experiments/{experiment_id}/summary` | — (per-model, per-metric `mean_score`, `min_score`, `max_score`, `pass_rate`) | `200` / `404` |
 
 ## Example `curl` Commands
 
@@ -102,9 +112,53 @@ curl http://localhost:8000/api/v1/experiments/<EXPERIMENT_ID>
 curl "http://localhost:8000/api/v1/experiments/<EXPERIMENT_ID>/runs?limit=50&offset=0"
 ```
 
-## Planned Endpoint Modules (Phase 5+)
+### Evaluate an Experiment & Fetch Summary
+```bash
+# 1. Inspect built-in evaluators and optional harness availability
+curl http://localhost:8000/api/v1/benchmarks/evaluators
 
-- `/benchmarks`
+# 2. Trigger asynchronous evaluation (returns 202 Accepted)
+curl -X POST http://localhost:8000/api/v1/benchmarks/experiments/<EXPERIMENT_ID>/evaluate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "evaluator_names": ["accuracy", "relevance", "hallucination_detector"],
+    "threshold": 0.7
+  }'
+
+# 3. Fetch aggregated per-model metric summary
+curl http://localhost:8000/api/v1/benchmarks/experiments/<EXPERIMENT_ID>/summary
+```
+
+Example summary response:
+```json
+{
+  "experiment_id": "00000000-0000-0000-0000-000000000000",
+  "metric_direction": "higher_is_better_0_to_1",
+  "total_evaluations": 6,
+  "overall_mean_score": 0.78,
+  "models": [
+    {
+      "model_id": "00000000-0000-0000-0000-000000000001",
+      "model_name": "llama-3.1-8b-instruct",
+      "overall_mean_score": 0.78,
+      "total_evaluations": 6,
+      "metrics": [
+        {
+          "metric_name": "accuracy",
+          "count": 2,
+          "mean_score": 0.85,
+          "min_score": 0.75,
+          "max_score": 0.95,
+          "pass_rate": 1.0
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Planned Endpoint Modules (Phase 6+)
+
 - `/red-team`
 - `/comparisons`
 - `/reports`

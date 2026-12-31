@@ -54,6 +54,7 @@ class ExperimentRunner:
         self._provider_factory = provider_factory
         self._allow_mock = allow_mock
         self._base_backoff_seconds = base_backoff_seconds
+        self._db_lock = asyncio.Lock()
 
     def _get_session_factory(self) -> async_sessionmaker[AsyncSession]:
         return self._session_factory or get_session_factory()
@@ -83,7 +84,7 @@ class ExperimentRunner:
 
     async def _is_cancelled(self, experiment_id: UUID) -> bool:
         session_factory = self._get_session_factory()
-        async with session_factory() as session:
+        async with self._db_lock, session_factory() as session:
             status = await session.scalar(
                 select(Experiment.status).where(Experiment.id == experiment_id)
             )
@@ -107,7 +108,7 @@ class ExperimentRunner:
                 return False
 
             session_factory = self._get_session_factory()
-            async with session_factory() as session:
+            async with self._db_lock, session_factory() as session:
                 run = await session.get(ExperimentRun, run_id)
                 if run is None:
                     return False
@@ -152,7 +153,7 @@ class ExperimentRunner:
                         params,
                         system_prompt=system_prompt,
                     )
-                    async with session_factory() as session:
+                    async with self._db_lock, session_factory() as session:
                         run = await session.get(ExperimentRun, run_id)
                         if run is not None:
                             run.response_text = result.text
@@ -207,7 +208,7 @@ class ExperimentRunner:
         metadata: dict[str, Any],
     ) -> None:
         session_factory = self._get_session_factory()
-        async with session_factory() as session:
+        async with self._db_lock, session_factory() as session:
             run = await session.get(ExperimentRun, run_id)
             if run is not None:
                 run.status = RunStatus.FAILED

@@ -2,10 +2,11 @@
 
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import datasets, experiments, health, models
+from app.api.v1.endpoints import benchmarks, datasets, experiments, health, models
 
 api_router = APIRouter()
 api_router.include_router(health.router, tags=["health"])
 api_router.include_router(models.router, prefix="/models", tags=["models"])
 api_router.include_router(datasets.router, prefix="/datasets", tags=["datasets"])
 api_router.include_router(experiments.router, prefix="/experiments", tags=["experiments"])
+api_router.include_router(benchmarks.router, prefix="/benchmarks", tags=["benchmarks"])
