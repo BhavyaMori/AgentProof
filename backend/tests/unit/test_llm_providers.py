@@ -148,21 +148,73 @@ async def test_huggingface_provider_success_loading_and_missing_token(
         model_identifier="meta-llama/Llama-3.1-8B-Instruct",
         api_key_env_var="TEST_HF_TOKEN",
         transport=httpx.MockTransport(
+            lambda req: httpx.Response(
+                200,
+                json={
+                    "choices": [
+                        {
+                            "message": {"role": "assistant", "content": "Hello from HF Router!"},
+                        }
+                    ],
+                    "usage": {"prompt_tokens": 5, "completion_tokens": 4, "total_tokens": 9},
+                },
+            )
+            if str(req.url) == "https://router.huggingface.co/v1/chat/completions"
+            else httpx.Response(404)
+        ),
+    )
+    result = await hf_ok.generate("Hi", LLMGenerationParams(max_tokens=32))
+    assert result.text == "Hello from HF Router!"
+    assert result.prompt_tokens == 5
+    assert result.completion_tokens == 4
+    assert result.total_tokens == 9
+
+    hf_legacy = HuggingFaceProvider(
+        model_identifier="meta-llama/Llama-3.1-8B-Instruct",
+        base_url="https://custom-tgi.local/models",
+        api_key_env_var="TEST_HF_TOKEN",
+        transport=httpx.MockTransport(
             lambda _req: httpx.Response(
                 200,
                 json=[
                     {
-                        "generated_text": "Hello from HF!",
+                        "generated_text": "Hello from TGI!",
                         "details": {"generated_tokens": 4},
                     }
                 ],
             )
         ),
     )
-    result = await hf_ok.generate("Hi", LLMGenerationParams(max_tokens=32))
-    assert result.text == "Hello from HF!"
-    assert result.completion_tokens == 4
-    assert result.total_tokens == 4
+    legacy_result = await hf_legacy.generate("Hi", LLMGenerationParams(max_tokens=32))
+    assert legacy_result.text == "Hello from TGI!"
+    assert legacy_result.completion_tokens == 4
+    assert legacy_result.total_tokens == 4
+
+
+@pytest.mark.asyncio
+async def test_huggingface_provider_falls_back_to_huggingface_api_token(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Default HF_TOKEN falls back to HUGGINGFACE_API_TOKEN from .env.example."""
+    monkeypatch.delenv("HF_TOKEN", raising=False)
+    monkeypatch.setenv("HUGGINGFACE_API_TOKEN", "hf_fallback_token")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.headers["Authorization"] == "Bearer hf_fallback_token"
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"role": "assistant", "content": "Fallback ok"}}],
+                "usage": {"prompt_tokens": 2, "completion_tokens": 2, "total_tokens": 4},
+            },
+        )
+
+    provider = HuggingFaceProvider(
+        model_identifier="mistralai/Mistral-7B-Instruct-v0.3",
+        transport=httpx.MockTransport(handler),
+    )
+    result = await provider.generate("Ping", LLMGenerationParams())
+    assert result.text == "Fallback ok"
 
 
 def test_provider_factory_mapping() -> None:

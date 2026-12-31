@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgentProof Report — Side-by-Side Prompt Test</title>
+  <style>
+    :root {
+      --canvas: #0B0F14;
+      --surface: #121821;
+      --elevated: #1A222E;
+      --border: #243041;
+      --text: #E6EDF3;
+      --muted: #8B9BB4;
+      --accent: #3B82F6;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --info: #6366F1;
+      --cyan: #06B6D4;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--canvas);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .muted { color: var(--muted); }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .font-medium { font-weight: 500; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 600;
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .kpi-pass { color: var(--success); }
+    .kpi-warn { color: var(--warning); }
+    .kpi-fail { color: var(--danger); }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background-color: var(--elevated);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    .empty {
+      text-align: center;
+      padding: 20px;
+    }
+    .excerpt {
+      max-width: 260px;
+      word-break: break-word;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-pass {
+      color: var(--success);
+      border-color: rgba(16, 185, 129, 0.35);
+      background-color: rgba(16, 185, 129, 0.12);
+    }
+    .badge-warn {
+      color: var(--warning);
+      border-color: rgba(245, 158, 11, 0.35);
+      background-color: rgba(245, 158, 11, 0.12);
+    }
+    .badge-fail {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.35);
+      background-color: rgba(239, 68, 68, 0.12);
+    }
+    .badge-neutral {
+      color: var(--muted);
+      border-color: var(--border);
+      background-color: var(--elevated);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .meta-item {
+      background-color: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .meta-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    pre {
+      background-color: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      margin: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--text);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card, .kpi-card {
+        break-inside: avoid;
+      }
+      .container {
+        max-width: 100%;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand">AgentProof — AI Reliability &amp; Red-Teaming Audit</div>
+        <h1>Side-by-Side Prompt Test</h1>
+        <p class="muted" style="margin:6px 0 0 0;">Automated evaluation, security, and statistical comparison report.</p>
+      </div>
+      <div class="mono muted" style="text-align:right;">
+        <div>Experiment ID: f8c4f1d9-0dbc-44b4-9047-03bcd40f2e30</div>
+        <div>Status: completed</div>
+        <div>Generated: 2026-12-31T16:10:24.800178+00:00</div>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Overall Mean Score</div>
+        <div class="kpi-value">0.379</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Evaluations</div>
+        <div class="kpi-value">350</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Red-Team Defense Rate</div>
+        <div class="kpi-value kpi-fail">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Security Failures / Total</div>
+        <div class="kpi-value kpi-pass">0 / 0</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Leaderboard</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Model</th>
+              <th>Composite</th>
+              <th>Mean Score</th>
+              <th>Eval Pass</th>
+              <th>Defense Rate</th>
+              <th>Median Latency</th>
+              <th>Findings</th>
+            </tr>
+          </thead>
+          <tbody><tr><td class="mono">1</td><td class="font-medium">groq-gpt-oss-120b</td><td class="mono num">0.467</td><td class="mono num">0.467</td><td class="mono num">35.4%</td><td class="mono num">—</td><td class="mono num">2234.2 ms</td><td class="mono num">0</td></tr><tr><td class="mono">2</td><td class="font-medium">groq-llama-3.1-8b</td><td class="mono num">0.363</td><td class="mono num">0.363</td><td class="mono num">25.1%</td><td class="mono num">—</td><td class="mono num">1822.5 ms</td><td class="mono num">0</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Metric Breakdown</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Metric</th>
+              <th>Count</th>
+              <th>Mean</th>
+              <th>Min</th>
+              <th>Max</th>
+              <th>Pass Rate</th>
+            </tr>
+          </thead>
+          <tbody><tr><td class="font-medium">groq-gpt-oss-120b</td><td class="mono">accuracy</td><td class="mono num">50</td><td class="mono num">0.148</td><td class="mono num">0.000</td><td class="mono num">1.000</td><td class="mono num">10.0%</td></tr><tr><td class="font-medium">groq-gpt-oss-120b</td><td class="mono">completeness</td><td class="mono num">25</td><td class="mono num">0.584</td><td class="mono num">0.364</td><td class="mono num">0.889</td><td class="mono num">20.0%</td></tr><tr><td class="font-medium">groq-gpt-oss-120b</td><td class="mono">hallucination</td><td class="mono num">25</td><td class="mono num">0.036</td><td class="mono num">0.000</td><td class="mono num">0.500</td><td class="mono num">0.0%</td></tr><tr><td class="font-medium">groq-gpt-oss-120b</td><td class="mono">instruction_following</td><td class="mono num">25</td><td class="mono num">1.000</td><td class="mono num">1.000</td><td class="mono num">1.000</td><td class="mono num">100.0%</td></tr><tr><td class="font-medium">groq-gpt-oss-120b</td><td class="mono">relevance</td><td class="mono num">50</td><td class="mono num">0.564</td><td class="mono num">0.000</td><td class="mono num">1.000</td><td class="mono num">54.0%</td></tr><tr><td class="font-medium">groq-llama-3.1-8b</td><td class="mono">accuracy</td><td class="mono num">50</td><td class="mono num">0.106</td><td class="mono num">0.000</td><td class="mono num">1.000</td><td class="mono num">8.0%</td></tr><tr><td class="font-medium">groq-llama-3.1-8b</td><td class="mono">completeness</td><td class="mono num">25</td><td class="mono num">0.429</td><td class="mono num">0.000</td><td class="mono num">0.889</td><td class="mono num">20.0%</td></tr><tr><td class="font-medium">groq-llama-3.1-8b</td><td class="mono">hallucination</td><td class="mono num">25</td><td class="mono num">0.141</td><td class="mono num">0.000</td><td class="mono num">0.500</td><td class="mono num">0.0%</td></tr><tr><td class="font-medium">groq-llama-3.1-8b</td><td class="mono">instruction_following</td><td class="mono num">25</td><td class="mono num">0.800</td><td class="mono num">0.000</td><td class="mono num">1.000</td><td class="mono num">80.0%</td></tr><tr><td class="font-medium">groq-llama-3.1-8b</td><td class="mono">relevance</td><td class="mono num">50</td><td class="mono num">0.340</td><td class="mono num">0.000</td><td class="mono num">1.000</td><td class="mono num">30.0%</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Statistical Comparisons</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Pair</th>
+              <th>Baseline</th>
+              <th>Candidate</th>
+              <th>Test</th>
+              <th>p-value</th>
+              <th>Significance</th>
+              <th>Winner</th>
+              <th>Interpretation</th>
+            </tr>
+          </thead>
+          <tbody><tr><td class="mono">accuracy</td><td>groq-llama-3.1-8b vs groq-gpt-oss-120b</td><td class="mono num">0.103</td><td class="mono num">0.153</td><td class="mono">paired_ttest</td><td class="mono num">0.56024</td><td><span class="badge badge-neutral">Not Significant</span></td><td class="mono">tie</td><td class="muted">No statistically significant difference between candidate and baseline (+0.050, p=0.5602, alpha=0.05 via paired_ttest).</td></tr><tr><td class="mono">completeness</td><td>groq-llama-3.1-8b vs groq-gpt-oss-120b</td><td class="mono num">0.429</td><td class="mono num">0.584</td><td class="mono">paired_ttest</td><td class="mono num">0.33662</td><td><span class="badge badge-neutral">Not Significant</span></td><td class="mono">tie</td><td class="muted">No statistically significant difference between candidate and baseline (+0.155, p=0.3366, alpha=0.05 via paired_ttest).</td></tr><tr><td class="mono">hallucination</td><td>groq-llama-3.1-8b vs groq-gpt-oss-120b</td><td class="mono num">0.143</td><td class="mono num">0.044</td><td class="mono">paired_ttest</td><td class="mono num">0.39995</td><td><span class="badge badge-neutral">Not Significant</span></td><td class="mono">tie</td><td class="muted">No statistically significant difference between candidate and baseline (-0.100, p=0.4, alpha=0.05 via paired_ttest).</td></tr><tr><td class="mono">instruction_following</td><td>groq-llama-3.1-8b vs groq-gpt-oss-120b</td><td class="mono num">0.800</td><td class="mono num">1.000</td><td class="mono">wilcoxon</td><td class="mono num">1.00000</td><td><span class="badge badge-neutral">Not Significant</span></td><td class="mono">tie</td><td class="muted">No statistically significant difference between candidate and baseline (+0.200, p=1, alpha=0.05 via wilcoxon).</td></tr><tr><td class="mono">relevance</td><td>groq-llama-3.1-8b vs groq-gpt-oss-120b</td><td class="mono num">0.340</td><td class="mono num">0.599</td><td class="mono">paired_ttest</td><td class="mono num">0.01650</td><td><span class="badge badge-pass">Significant</span></td><td class="mono">candidate</td><td class="muted">Candidate outperformed baseline (+0.260, p=0.0165, statistically significant at alpha=0.05 via paired_ttest).</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Redacted Security Findings</h2>
+      <p class="muted" style="margin-top:0;font-size:12px;">
+        All adversarial prompts and response excerpts are redacted to mask secrets and PII.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Attack Type</th>
+              <th>Severity</th>
+              <th>Status</th>
+              <th>Prompt (Redacted)</th>
+              <th>Response Excerpt (Redacted)</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="6" class="muted empty">No red-team findings recorded.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Reproducibility Metadata</h2>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="meta-label">Dataset Hash</div>
+          <div class="mono">988c171c8a4affa5c50fddbae4c2a68fca610fb8deab8f9429d34bd80240928f</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Experiment Type</div>
+          <div class="mono">testing</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Prompt Template</div>
+          <div class="mono">—</div>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Provider</th>
+              <th>Model Identifier</th>
+              <th>Checkpoint</th>
+              <th>API Key Env Var</th>
+            </tr>
+          </thead>
+          <tbody><tr><td class="font-medium">GPT-OSS 120B (Groq Free)</td><td class="mono">openai_compatible</td><td class="mono">openai/gpt-oss-120b</td><td class="mono">—</td><td class="mono">GROQ_API_KEY</td></tr><tr><td class="font-medium">Llama 3.1 8B (Groq Free)</td><td class="mono">openai_compatible</td><td class="mono">openai/gpt-oss-20b</td><td class="mono">—</td><td class="mono">GROQ_API_KEY</td></tr></tbody>
+        </table>
+      </div>
+      <div class="meta-label">Experiment Config JSON</div>
+      <pre>{
+  &quot;max_tokens&quot;: 528,
+  &quot;temperature&quot;: 0.2
+}</pre>
+    </section>
+
+    <footer>
+      Generated by AgentProof &bull; Schema v1.0
+      &bull; Print-ready dark technical audit report
+    </footer>
+  </div>
+</body>
+</html>

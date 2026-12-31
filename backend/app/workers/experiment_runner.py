@@ -359,13 +359,29 @@ class ExperimentRunner:
         except Exception as exc:
             logger.exception("Experiment runner failed unexpectedly for %s", experiment_id)
             async with session_factory() as session:
+                error_text = sanitize_error_message(
+                    f"Runner setup failure: {exc.__class__.__name__}"
+                )
                 experiment = await session.get(Experiment, experiment_id)
                 if experiment is not None and experiment.status != ExperimentStatus.CANCELLED:
                     experiment.status = ExperimentStatus.FAILED
                     experiment.completed_at = datetime.now(UTC)
-                    experiment.error_message = sanitize_error_message(
-                        f"Runner setup failure: {exc.__class__.__name__}"
+                    experiment.error_message = error_text
+                    stale_runs = list(
+                        (
+                            await session.scalars(
+                                select(ExperimentRun).where(
+                                    ExperimentRun.experiment_id == experiment_id,
+                                    ExperimentRun.status.in_(
+                                        [RunStatus.PENDING, RunStatus.RUNNING]
+                                    ),
+                                )
+                            )
+                        ).all()
                     )
+                    for run in stale_runs:
+                        run.status = RunStatus.FAILED
+                        run.error_message = error_text
                     await session.commit()
 
 

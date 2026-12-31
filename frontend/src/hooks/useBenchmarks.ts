@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   evaluateExperiment,
@@ -44,6 +45,18 @@ export function useEvaluations(
   params?: ListEvaluationsParams,
   poll = false
 ) {
+  const queryClient = useQueryClient();
+  const prevPollRef = useRef(poll);
+
+  useEffect(() => {
+    if (prevPollRef.current && !poll && experimentId) {
+      void queryClient.invalidateQueries({
+        queryKey: ["benchmarks", experimentId],
+      });
+    }
+    prevPollRef.current = poll;
+  }, [poll, experimentId, queryClient]);
+
   return useQuery({
     queryKey: experimentId
       ? benchmarkKeys.evaluations(experimentId, params)
@@ -55,6 +68,18 @@ export function useEvaluations(
 }
 
 export function useMetricsSummary(experimentId: UUID | null, poll = false) {
+  const queryClient = useQueryClient();
+  const prevPollRef = useRef(poll);
+
+  useEffect(() => {
+    if (prevPollRef.current && !poll && experimentId) {
+      void queryClient.invalidateQueries({
+        queryKey: benchmarkKeys.summary(experimentId),
+      });
+    }
+    prevPollRef.current = poll;
+  }, [poll, experimentId, queryClient]);
+
   return useQuery({
     queryKey: experimentId
       ? benchmarkKeys.summary(experimentId)

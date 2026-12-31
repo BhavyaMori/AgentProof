@@ -125,3 +125,27 @@ export function apiUpload<T>(path: string, formData: FormData): Promise<T> {
 export function getHealth(): Promise<HealthResponse> {
   return apiGet<HealthResponse>("/health");
 }
+
+export async function apiDownloadBlob(
+  path: string
+): Promise<{ blob: Blob; filename: string | null }> {
+  const url = `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+  let response: Response;
+  try {
+    response = await fetch(url, { method: "GET" });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Unable to reach the AgentProof API.";
+    throw new ApiError(0, "NETWORK_ERROR", message);
+  }
+
+  if (!response.ok) {
+    throw await parseErrorResponse(response);
+  }
+
+  const disposition = response.headers.get("Content-Disposition") ?? "";
+  const match = disposition.match(/filename="?([^";]+)"?/i);
+  const filename = match ? match[1] : null;
+  const blob = await response.blob();
+  return { blob, filename };
+}

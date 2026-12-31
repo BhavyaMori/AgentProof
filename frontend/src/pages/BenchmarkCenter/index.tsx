@@ -27,6 +27,7 @@ import {
   useEvaluateExperiment,
   useEvaluations,
   useEvaluators,
+  useExperimentRuns,
   useExperiments,
   useMetricsSummary,
   useModels,
@@ -89,6 +90,16 @@ export function BenchmarkCenterPage(): JSX.Element {
 
   const evaluateMutation = useEvaluateExperiment(experimentId || null);
   const summaryQuery = useMetricsSummary(experimentId || null, shouldPoll);
+  const runsQuery = useExperimentRuns(
+    experimentId || null,
+    { limit: 200 },
+    shouldPoll
+  );
+  const chartEvalsQuery = useEvaluations(
+    experimentId || null,
+    { limit: 200 },
+    shouldPoll
+  );
   const evalsQuery = useEvaluations(
     experimentId || null,
     {
@@ -107,21 +118,87 @@ export function BenchmarkCenterPage(): JSX.Element {
   const models = modelsQuery.data?.items ?? [];
   const summaryModels = summaryQuery.data?.models ?? [];
 
-  const passRateByMetric = useMemo(() => {
-    const agg = new Map<string, { sum: number; count: number }>();
-    for (const model of summaryModels) {
-      for (const m of model.metrics) {
-        const entry = agg.get(m.metric_name) ?? { sum: 0, count: 0 };
-        entry.sum += m.pass_rate * m.count;
-        entry.count += m.count;
-        agg.set(m.metric_name, entry);
+  const evaluatorChartData = useMemo(() => {
+    const items = chartEvalsQuery.data?.items ?? [];
+    if (items.length === 0) {
+      return {
+        evaluatorNames: [] as string[],
+        modelSeries: [] as Array<{
+          modelName: string;
+          evaluatorNames: string[];
+          meanScores: number[];
+        }>,
+        passRates: [] as Array<{ evaluator: string; rate: number }>,
+      };
+    }
+
+    const modelNameById = new Map(
+      models.map((m) => [m.id, m.display_name || m.name])
+    );
+    const modelNameByRunId = new Map<string, string>();
+    for (const run of runsQuery.data?.items ?? []) {
+      modelNameByRunId.set(
+        run.id,
+        modelNameById.get(run.model_id) ?? run.model_id
+      );
+    }
+
+    const evaluatorSet = new Set<string>();
+    const perModelAgg = new Map<
+      string,
+      Map<string, { sum: number; count: number }>
+    >();
+    const passAgg = new Map<string, { passed: number; count: number }>();
+
+    for (const ev of items) {
+      const evName = ev.evaluator_name;
+      evaluatorSet.add(evName);
+
+      if (ev.score !== null && ev.score !== undefined) {
+        const modelName =
+          modelNameByRunId.get(ev.experiment_run_id) ??
+          summaryModels[0]?.model_name ??
+          "Model";
+        let evMap = perModelAgg.get(modelName);
+        if (!evMap) {
+          evMap = new Map();
+          perModelAgg.set(modelName, evMap);
+        }
+        const entry = evMap.get(evName) ?? { sum: 0, count: 0 };
+        entry.sum += ev.score;
+        entry.count += 1;
+        evMap.set(evName, entry);
+      }
+
+      if (ev.passed !== null && ev.passed !== undefined) {
+        const passEntry = passAgg.get(evName) ?? { passed: 0, count: 0 };
+        passEntry.passed += ev.passed ? 1 : 0;
+        passEntry.count += 1;
+        passAgg.set(evName, passEntry);
       }
     }
-    return Array.from(agg.entries()).map(([metric, v]) => ({
-      metric,
-      rate: v.count > 0 ? v.sum / v.count : 0,
-    }));
-  }, [summaryModels]);
+
+    const evaluatorNames = Array.from(evaluatorSet).sort();
+    const modelSeries = Array.from(perModelAgg.entries()).map(
+      ([modelName, evMap]) => ({
+        modelName,
+        evaluatorNames,
+        meanScores: evaluatorNames.map((name) => {
+          const entry = evMap.get(name);
+          return entry && entry.count > 0 ? entry.sum / entry.count : 0;
+        }),
+      })
+    );
+    const passRates = evaluatorNames.map((evaluator) => {
+      const entry = passAgg.get(evaluator);
+      return {
+        evaluator,
+        rate: entry && entry.count > 0 ? entry.passed / entry.count : 0,
+      };
+    });
+
+    return { evaluatorNames, modelSeries, passRates };
+  }, [chartEvalsQuery.data?.items, models, runsQuery.data?.items, summaryModels]);
 
   const toggleEvaluator = (name: string): void => {
     setSelectedEvaluators((prev) =>
@@ -311,22 +388,22 @@ export function BenchmarkCenterPage(): JSX.Element {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {summaryQuery.isLoading ? (
+              {summaryQuery.isLoading || chartEvalsQuery.isLoading ? (
                 <div className="h-[280px] animate-pulse rounded-control bg-elevated" />
-              ) : summaryModels.length === 0 ? (
+              ) : evaluatorChartData.modelSeries.length === 0 ? (
                 <EmptyState
                   icon={<Gauge className="h-5 w-5" />}
                   title="No benchmark metrics yet"
-                  description="Run evaluation on this experiment to compare model scores across metrics."
+                  description="Run evaluation on this experiment to compare model scores across evaluators."
                 />
               ) : (
                 <PlotlyChart
                   height={280}
-                  data={summaryModels.map((model, idx) => ({
+                  data={evaluatorChartData.modelSeries.map((series, idx) => ({
                     type: "bar",
-                    name: model.model_name,
-                    x: model.metrics.map((m) => m.metric_name),
-                    y: model.metrics.map((m) => m.mean_score),
+                    name: series.modelName,
+                    x: series.evaluatorNames,
+                    y: series.meanScores,
                     marker: {
                       color:
                         SEMANTIC_CHART_COLORS.series[
@@ -345,19 +422,19 @@ export function BenchmarkCenterPage(): JSX.Element {
 
           <Card>
             <CardHeader>
-              <CardTitle>Pass Rate by Metric</CardTitle>
+              <CardTitle>Pass Rate by Evaluator</CardTitle>
               <CardDescription>
                 Fraction of evaluated responses meeting the pass threshold.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {summaryQuery.isLoading ? (
+              {summaryQuery.isLoading || chartEvalsQuery.isLoading ? (
                 <div className="h-[280px] animate-pulse rounded-control bg-elevated" />
-              ) : passRateByMetric.length === 0 ? (
+              ) : evaluatorChartData.passRates.length === 0 ? (
                 <EmptyState
                   icon={<Gauge className="h-5 w-5" />}
                   title="No pass-rate data"
-                  description="Evaluate an experiment to view pass rates by metric."
+                  description="Evaluate an experiment to view pass rates by evaluator."
                 />
               ) : (
                 <PlotlyChart
@@ -365,8 +442,8 @@ export function BenchmarkCenterPage(): JSX.Element {
                   data={[
                     {
                       type: "bar",
-                      x: passRateByMetric.map((item) => item.metric),
-                      y: passRateByMetric.map((item) => item.rate * 100),
+                      x: evaluatorChartData.passRates.map((item) => item.evaluator),
+                      y: evaluatorChartData.passRates.map((item) => item.rate * 100),
                       marker: { color: SEMANTIC_CHART_COLORS.success },
                       hovertemplate: "%{x}: <b>%{y:.1f}%</b><extra></extra>",
                     },

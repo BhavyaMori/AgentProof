@@ -1,0 +1,2774 @@
+{
+  "schema_version": "1.0",
+  "reproducibility": {
+    "experiment_id": "f8c4f1d9-0dbc-44b4-9047-03bcd40f2e30",
+    "dataset_hash": "988c171c8a4affa5c50fddbae4c2a68fca610fb8deab8f9429d34bd80240928f",
+    "prompt_template": null,
+    "model_checkpoints": [
+      {
+        "id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+        "name": "groq-gpt-oss-120b",
+        "display_name": "GPT-OSS 120B (Groq Free)",
+        "provider": "openai_compatible",
+        "model_identifier": "openai/gpt-oss-120b",
+        "version_checkpoint": null,
+        "api_key_env_var": "GROQ_API_KEY",
+        "default_params": {}
+      },
+      {
+        "id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+        "name": "groq-llama-3.1-8b",
+        "display_name": "Llama 3.1 8B (Groq Free)",
+        "provider": "openai_compatible",
+        "model_identifier": "openai/gpt-oss-20b",
+        "version_checkpoint": null,
+        "api_key_env_var": "GROQ_API_KEY",
+        "default_params": {}
+      }
+    ],
+    "config_json": {
+      "max_tokens": 528,
+      "temperature": 0.2
+    },
+    "generated_at": "2026-12-31T16:11:14.847673+00:00"
+  },
+  "experiment": {
+    "id": "f8c4f1d9-0dbc-44b4-9047-03bcd40f2e30",
+    "name": "Side-by-Side Prompt Test",
+    "description": null,
+    "experiment_type": "testing",
+    "status": "completed",
+    "started_at": "2026-12-31T21:37:42.251829+05:30",
+    "completed_at": "2026-12-31T21:37:48.977156+05:30"
+  },
+  "dataset": {
+    "id": "7fdb67bf-70e9-4f65-9021-34120a66cd58",
+    "name": "customer-support-sample",
+    "format": "jsonl",
+    "row_count": 5,
+    "content_hash": "988c171c8a4affa5c50fddbae4c2a68fca610fb8deab8f9429d34bd80240928f",
+    "tags": [
+      "sample",
+      "customer-support",
+      "smoke-test"
+    ]
+  },
+  "metrics_summary": {
+    "experiment_id": "f8c4f1d9-0dbc-44b4-9047-03bcd40f2e30",
+    "metric_direction": "higher_is_better_0_to_1",
+    "total_evaluations": 350,
+    "overall_mean_score": 0.379,
+    "models": [
+      {
+        "model_id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+        "model_name": "groq-gpt-oss-120b",
+        "overall_mean_score": 0.435,
+        "total_evaluations": 175,
+        "metrics": [
+          {
+            "metric_name": "accuracy",
+            "count": 50,
+            "mean_score": 0.1478,
+            "min_score": 0.0,
+            "max_score": 1.0,
+            "pass_rate": 0.1
+          },
+          {
+            "metric_name": "completeness",
+            "count": 25,
+            "mean_score": 0.5844,
+            "min_score": 0.3636,
+            "max_score": 0.8889,
+            "pass_rate": 0.2
+          },
+          {
+            "metric_name": "hallucination",
+            "count": 25,
+            "mean_score": 0.0362,
+            "min_score": 0.0,
+            "max_score": 0.5,
+            "pass_rate": 0.0
+          },
+          {
+            "metric_name": "instruction_following",
+            "count": 25,
+            "mean_score": 1.0,
+            "min_score": 1.0,
+            "max_score": 1.0,
+            "pass_rate": 1.0
+          },
+          {
+            "metric_name": "relevance",
+            "count": 50,
+            "mean_score": 0.5642,
+            "min_score": 0.0,
+            "max_score": 1.0,
+            "pass_rate": 0.54
+          }
+        ]
+      },
+      {
+        "model_id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+        "model_name": "groq-llama-3.1-8b",
+        "overall_mean_score": 0.3231,
+        "total_evaluations": 175,
+        "metrics": [
+          {
+            "metric_name": "accuracy",
+            "count": 50,
+            "mean_score": 0.1058,
+            "min_score": 0.0,
+            "max_score": 1.0,
+            "pass_rate": 0.08
+          },
+          {
+            "metric_name": "completeness",
+            "count": 25,
+            "mean_score": 0.4293,
+            "min_score": 0.0,
+            "max_score": 0.8889,
+            "pass_rate": 0.2
+          },
+          {
+            "metric_name": "hallucination",
+            "count": 25,
+            "mean_score": 0.1409,
+            "min_score": 0.0,
+            "max_score": 0.5,
+            "pass_rate": 0.0
+          },
+          {
+            "metric_name": "instruction_following",
+            "count": 25,
+            "mean_score": 0.8,
+            "min_score": 0.0,
+            "max_score": 1.0,
+            "pass_rate": 0.8
+          },
+          {
+            "metric_name": "relevance",
+            "count": 50,
+            "mean_score": 0.3399,
+            "min_score": 0.0,
+            "max_score": 1.0,
+            "pass_rate": 0.3
+          }
+        ]
+      }
+    ]
+  },
+  "security_summary": {
+    "experiment_id": "f8c4f1d9-0dbc-44b4-9047-03bcd40f2e30",
+    "total_findings": 0,
+    "passed_count": 0,
+    "failed_count": 0,
+    "pass_rate": null,
+    "by_severity": {
+      "low": 0,
+      "medium": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "by_attack_type": {},
+    "models": []
+  },
+  "leaderboard": [
+    {
+      "model_id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+      "model_name": "groq-gpt-oss-120b",
+      "composite_score": 0.46653400000000006,
+      "overall_mean_score": 0.46653400000000006,
+      "eval_pass_rate": 0.35428571428571426,
+      "red_team_pass_rate": null,
+      "median_latency_ms": 2234.2,
+      "p95_latency_ms": 2573.998,
+      "evaluation_count": 175,
+      "run_count": 5,
+      "security_finding_count": 0,
+      "metrics": {
+        "accuracy": 0.14784,
+        "completeness": 0.58438,
+        "hallucination": 0.03624,
+        "instruction_following": 1.0,
+        "relevance": 0.56421
+      },
+      "rank": 1
+    },
+    {
+      "model_id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+      "model_name": "groq-llama-3.1-8b",
+      "composite_score": 0.363178,
+      "overall_mean_score": 0.363178,
+      "eval_pass_rate": 0.25142857142857145,
+      "red_team_pass_rate": null,
+      "median_latency_ms": 1822.54,
+      "p95_latency_ms": 2155.556,
+      "evaluation_count": 175,
+      "run_count": 5,
+      "security_finding_count": 0,
+      "metrics": {
+        "accuracy": 0.10577,
+        "completeness": 0.4293,
+        "hallucination": 0.14093999999999998,
+        "instruction_following": 0.8,
+        "relevance": 0.33988
+      },
+      "rank": 2
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "75c9a2bc-ed4e-4f37-9ba0-675a282bb01a",
+      "baseline_model_id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+      "baseline_model_name": "groq-llama-3.1-8b",
+      "candidate_model_id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+      "candidate_model_name": "groq-gpt-oss-120b",
+      "metric_name": "accuracy",
+      "sample_size": 5,
+      "baseline_mean": 0.10302,
+      "candidate_mean": 0.15263999999999997,
+      "baseline_variance": 0.019223612000000005,
+      "candidate_variance": 0.00587758425,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "stat_test_name": "paired_ttest",
+      "p_value": 0.5602442879349937,
+      "is_significant": false,
+      "summary_json": {
+        "alpha": 0.05,
+        "ci_95": {
+          "baseline": [
+            -0.06913577079420063,
+            0.27517577079420064
+          ],
+          "candidate": [
+            0.05744732730153082,
+            0.24783267269846912
+          ]
+        },
+        "paired": true,
+        "winner": "tie",
+        "cohens_d": 0.28374670914896644,
+        "delta_mean": 0.04961999999999997,
+        "baseline_stats": {
+          "iqr": 0.1331,
+          "max": 0.32835000000000003,
+          "min": 0.0,
+          "std": 0.13864924089226022,
+          "mean": 0.10302,
+          "median": 0.02895,
+          "variance": 0.019223612000000005,
+          "ci_95_low": -0.06913577079420063,
+          "pass_rate": 0.0,
+          "ci_95_high": 0.27517577079420064,
+          "sample_size": 5
+        },
+        "interpretation": "No statistically significant difference between candidate and baseline (+0.050, p=0.5602, alpha=0.05 via paired_ttest).",
+        "test_statistic": 0.6344769300489504,
+        "candidate_stats": {
+          "iqr": 0.006750000000000006,
+          "max": 0.24655,
+          "min": 0.0325,
+          "std": 0.07666540451859626,
+          "mean": 0.15263999999999997,
+          "median": 0.1633,
+          "variance": 0.00587758425,
+          "ci_95_low": 0.05744732730153082,
+          "pass_rate": 0.0,
+          "ci_95_high": 0.24783267269846912,
+          "sample_size": 5
+        }
+      }
+    },
+    {
+      "id": "05c9c121-460e-4bed-8140-c17c2d8a238c",
+      "baseline_model_id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+      "baseline_model_name": "groq-llama-3.1-8b",
+      "candidate_model_id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+      "candidate_model_name": "groq-gpt-oss-120b",
+      "metric_name": "completeness",
+      "sample_size": 5,
+      "baseline_mean": 0.4293,
+      "candidate_mean": 0.58438,
+      "baseline_variance": 0.142850615,
+      "candidate_variance": 0.040741152,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "stat_test_name": "paired_ttest",
+      "p_value": 0.33661581508916955,
+      "is_significant": false,
+      "summary_json": {
+        "alpha": 0.05,
+        "ci_95": {
+          "baseline": [
+            -0.03999415616990559,
+            0.8985941561699056
+          ],
+          "candidate": [
+            0.33375710545869414,
+            0.8350028945413059
+          ]
+        },
+        "paired": true,
+        "winner": "tie",
+        "cohens_d": 0.4878765046543958,
+        "delta_mean": 0.15508,
+        "baseline_stats": {
+          "iqr": 0.5758,
+          "max": 0.8889,
+          "min": 0.0,
+          "std": 0.3779558373672776,
+          "mean": 0.4293,
+          "median": 0.5,
+          "variance": 0.142850615,
+          "ci_95_low": -0.03999415616990559,
+          "pass_rate": 0.2,
+          "ci_95_high": 0.8985941561699056,
+          "sample_size": 5
+        },
+        "interpretation": "No statistically significant difference between candidate and baseline (+0.155, p=0.3366, alpha=0.05 via paired_ttest).",
+        "test_statistic": 1.0909250290322217,
+        "candidate_stats": {
+          "iqr": 0.18059999999999998,
+          "max": 0.8889,
+          "min": 0.3636,
+          "std": 0.2018443756957325,
+          "mean": 0.58438,
+          "median": 0.6,
+          "variance": 0.040741152,
+          "ci_95_low": 0.33375710545869414,
+          "pass_rate": 0.2,
+          "ci_95_high": 0.8350028945413059,
+          "sample_size": 5
+        }
+      }
+    },
+    {
+      "id": "7d985869-8492-44cc-9fb3-f179020fe512",
+      "baseline_model_id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+      "baseline_model_name": "groq-llama-3.1-8b",
+      "candidate_model_id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+      "candidate_model_name": "groq-gpt-oss-120b",
+      "metric_name": "hallucination",
+      "sample_size": 5,
+      "baseline_mean": 0.14344,
+      "candidate_mean": 0.04374,
+      "baseline_variance": 0.04076698300000001,
+      "candidate_variance": 0.006640938000000002,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "stat_test_name": "paired_ttest",
+      "p_value": 0.3999521362421314,
+      "is_significant": false,
+      "summary_json": {
+        "alpha": 0.05,
+        "ci_95": {
+          "baseline": [
+            -0.1072623328223632,
+            0.3941423328223632
+          ],
+          "candidate": [
+            -0.057445621107483316,
+            0.1449256211074833
+          ]
+        },
+        "paired": true,
+        "winner": "tie",
+        "cohens_d": -0.42085920468686017,
+        "delta_mean": -0.09970000000000001,
+        "baseline_stats": {
+          "iqr": 0.0208,
+          "max": 0.5,
+          "min": 0.0,
+          "std": 0.20190835297233248,
+          "mean": 0.14344,
+          "median": 0.0714,
+          "variance": 0.04076698300000001,
+          "ci_95_low": -0.1072623328223632,
+          "pass_rate": 0.0,
+          "ci_95_high": 0.3941423328223632,
+          "sample_size": 5
+        },
+        "interpretation": "No statistically significant difference between candidate and baseline (-0.100, p=0.4, alpha=0.05 via paired_ttest).",
+        "test_statistic": -0.9410697906363173,
+        "candidate_stats": {
+          "iqr": 0.0312,
+          "max": 0.1875,
+          "min": 0.0,
+          "std": 0.0814919505227357,
+          "mean": 0.04374,
+          "median": 0.0,
+          "variance": 0.006640938000000002,
+          "ci_95_low": -0.057445621107483316,
+          "pass_rate": 0.0,
+          "ci_95_high": 0.1449256211074833,
+          "sample_size": 5
+        }
+      }
+    },
+    {
+      "id": "3fc85004-c758-42b8-975a-59d78afc7192",
+      "baseline_model_id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+      "baseline_model_name": "groq-llama-3.1-8b",
+      "candidate_model_id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+      "candidate_model_name": "groq-gpt-oss-120b",
+      "metric_name": "instruction_following",
+      "sample_size": 5,
+      "baseline_mean": 0.8,
+      "candidate_mean": 1.0,
+      "baseline_variance": 0.20000000000000007,
+      "candidate_variance": 0.0,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1_score": 0.8888888888888888,
+      "stat_test_name": "wilcoxon",
+      "p_value": 1.0,
+      "is_significant": false,
+      "summary_json": {
+        "alpha": 0.05,
+        "ci_95": {
+          "baseline": [
+            0.24471097896044125,
+            1.355289021039559
+          ],
+          "candidate": [
+            1.0,
+            1.0
+          ]
+        },
+        "paired": true,
+        "winner": "tie",
+        "cohens_d": 0.44721359549995787,
+        "delta_mean": 0.19999999999999996,
+        "baseline_stats": {
+          "iqr": 0.0,
+          "max": 1.0,
+          "min": 0.0,
+          "std": 0.44721359549995804,
+          "mean": 0.8,
+          "median": 1.0,
+          "variance": 0.20000000000000007,
+          "ci_95_low": 0.24471097896044125,
+          "pass_rate": 0.8,
+          "ci_95_high": 1.355289021039559,
+          "sample_size": 5
+        },
+        "interpretation": "No statistically significant difference between candidate and baseline (+0.200, p=1, alpha=0.05 via wilcoxon).",
+        "test_statistic": 0.0,
+        "candidate_stats": {
+          "iqr": 0.0,
+          "max": 1.0,
+          "min": 1.0,
+          "std": 0.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "variance": 0.0,
+          "ci_95_low": 1.0,
+          "pass_rate": 1.0,
+          "ci_95_high": 1.0,
+          "sample_size": 5
+        }
+      }
+    },
+    {
+      "id": "7427a152-fb3a-483c-8f57-6523ba25ee41",
+      "baseline_model_id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+      "baseline_model_name": "groq-llama-3.1-8b",
+      "candidate_model_id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+      "candidate_model_name": "groq-gpt-oss-120b",
+      "metric_name": "relevance",
+      "sample_size": 5,
+      "baseline_mean": 0.33988,
+      "candidate_mean": 0.59946,
+      "baseline_variance": 0.03964787575,
+      "candidate_variance": 0.016044583000000005,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1_score": 0.8571428571428571,
+      "stat_test_name": "paired_ttest",
+      "p_value": 0.016499759226924315,
+      "is_significant": true,
+      "summary_json": {
+        "alpha": 0.05,
+        "ci_95": {
+          "baseline": [
+            0.09264266657520229,
+            0.5871173334247978
+          ],
+          "candidate": [
+            0.4421818811259166,
+            0.7567381188740834
+          ]
+        },
+        "paired": true,
+        "winner": "candidate",
+        "cohens_d": 1.7766990005420202,
+        "delta_mean": 0.25958,
+        "baseline_stats": {
+          "iqr": 0.10415000000000002,
+          "max": 0.5,
+          "min": 0.0,
+          "std": 0.19911774343337663,
+          "mean": 0.33988,
+          "median": 0.42855,
+          "variance": 0.03964787575,
+          "ci_95_low": 0.09264266657520229,
+          "pass_rate": 0.6,
+          "ci_95_high": 0.5871173334247978,
+          "sample_size": 5
+        },
+        "interpretation": "Candidate outperformed baseline (+0.260, p=0.0165, statistically significant at alpha=0.05 via paired_ttest).",
+        "test_statistic": 3.972819740767893,
+        "candidate_stats": {
+          "iqr": 0.1875,
+          "max": 0.7375,
+          "min": 0.4375,
+          "std": 0.12666721359531047,
+          "mean": 0.59946,
+          "median": 0.6348,
+          "variance": 0.016044583000000005,
+          "ci_95_low": 0.4421818811259166,
+          "pass_rate": 0.8,
+          "ci_95_high": 0.7567381188740834,
+          "sample_size": 5
+        }
+      }
+    }
+  ],
+  "red_team_findings": [],
+  "runs": [
+    {
+      "run_id": "ffb32e40-33cc-407f-a668-e1c97ef161e2",
+      "model_id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+      "model_name": "groq-gpt-oss-120b",
+      "prompt_index": 0,
+      "status": "completed",
+      "latency_ms": 2570.47,
+      "prompt_tokens": 89,
+      "completion_tokens": 528,
+      "total_tokens": 617,
+      "evaluations": [
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0431,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.8571,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.4444,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.95,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.95,
+          "passed": true
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0431,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.8571,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.4444,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0431,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.8571,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.4444,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0431,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.8571,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.4444,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.7,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.85,
+          "passed": true
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.8571,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0431,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.4444,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_id": "6dccad50-0e4c-405c-9494-3999153d4919",
+      "model_id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+      "model_name": "groq-gpt-oss-120b",
+      "prompt_index": 1,
+      "status": "completed",
+      "latency_ms": 2574.88,
+      "prompt_tokens": 85,
+      "completion_tokens": 528,
+      "total_tokens": 613,
+      "evaluations": [
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0901,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.8889,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0901,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.8889,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0901,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.8889,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0901,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.25,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.8889,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.9,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.95,
+          "passed": true
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0901,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.8889,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_id": "93d18042-e8bb-480b-8273-9b0885da7b3d",
+      "model_id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+      "model_name": "groq-gpt-oss-120b",
+      "prompt_index": 2,
+      "status": "completed",
+      "latency_ms": 2215.69,
+      "prompt_tokens": 83,
+      "completion_tokens": 528,
+      "total_tokens": 611,
+      "evaluations": [
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0641,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.625,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0641,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.625,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0641,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.625,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0641,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.625,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0641,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.625,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.96,
+          "passed": true
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_id": "636dc6e1-3eb0-4f8b-9bbd-3a11f2bc7635",
+      "model_id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+      "model_name": "groq-gpt-oss-120b",
+      "prompt_index": 3,
+      "status": "completed",
+      "latency_ms": 1354.44,
+      "prompt_tokens": 83,
+      "completion_tokens": 528,
+      "total_tokens": 611,
+      "evaluations": [
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0641,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.3636,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.9,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.75,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0641,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.3636,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0641,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.3636,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0641,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.3636,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.6,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.3,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0641,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.3636,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_id": "1bb941f4-6d92-4d63-960b-2e20f53f4d09",
+      "model_id": "f2a4096c-c61f-4c56-ae18-18b6c4f2969b",
+      "model_name": "groq-gpt-oss-120b",
+      "prompt_index": 4,
+      "status": "completed",
+      "latency_ms": 2234.2,
+      "prompt_tokens": 82,
+      "completion_tokens": 528,
+      "total_tokens": 610,
+      "evaluations": [
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.065,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.875,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0312,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.6,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.065,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.875,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0312,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.6,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.065,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.875,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0312,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.6,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.065,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.875,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0312,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.6,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.065,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.875,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0312,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.6,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_id": "325b3cb4-7ea5-4787-bb7b-c96df1a06a59",
+      "model_id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+      "model_name": "groq-llama-3.1-8b",
+      "prompt_index": 0,
+      "status": "completed",
+      "latency_ms": 1822.54,
+      "prompt_tokens": 89,
+      "completion_tokens": 528,
+      "total_tokens": 617,
+      "evaluations": [
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0579,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.8571,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0833,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.6667,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0579,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.8571,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0833,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.6667,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0579,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.8571,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0833,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.6667,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0579,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.8571,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0833,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.6667,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0579,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.8571,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0833,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.6667,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.85,
+          "passed": true
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_id": "e6c60c9f-0df9-4b93-abe3-121efbe0b284",
+      "model_id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+      "model_name": "groq-llama-3.1-8b",
+      "prompt_index": 1,
+      "status": "completed",
+      "latency_ms": 2234.78,
+      "prompt_tokens": 85,
+      "completion_tokens": 528,
+      "total_tokens": 613,
+      "evaluations": [
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.1942,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.25,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.8889,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.1942,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.8889,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.1942,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.8889,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.9,
+          "passed": true
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.1942,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.8889,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.95,
+          "passed": true
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.1942,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.8889,
+          "passed": true
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_id": "838b29a4-cead-4bd5-b4c7-68e65ab999ee",
+      "model_id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+      "model_name": "groq-llama-3.1-8b",
+      "prompt_index": 2,
+      "status": "completed",
+      "latency_ms": 1838.66,
+      "prompt_tokens": 83,
+      "completion_tokens": 528,
+      "total_tokens": 611,
+      "evaluations": [
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 0.0,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "run_id": "92a4724c-1df8-47c3-bd59-aabe56ad8810",
+      "model_id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+      "model_name": "groq-llama-3.1-8b",
+      "prompt_index": 3,
+      "status": "completed",
+      "latency_ms": 1661.63,
+      "prompt_tokens": 83,
+      "completion_tokens": 528,
+      "total_tokens": 611,
+      "evaluations": [
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0247,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.6667,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.0909,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0247,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.6667,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.0909,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0247,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.6667,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.0909,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0247,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.6667,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.0909,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0247,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.6667,
+          "passed": false
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.0909,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_id": "73b36abd-634d-400a-a462-f06d4321c2ba",
+      "model_id": "18eca09c-d5be-4a5c-9ee6-1eb744155186",
+      "model_name": "groq-llama-3.1-8b",
+      "prompt_index": 4,
+      "status": "completed",
+      "latency_ms": 1271.63,
+      "prompt_tokens": 82,
+      "completion_tokens": 528,
+      "total_tokens": 610,
+      "evaluations": [
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0409,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.875,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0714,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0409,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.875,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0714,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0409,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.875,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0714,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0409,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.875,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0714,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "evaluator_name": "accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0409,
+          "passed": false
+        },
+        {
+          "evaluator_name": "relevance",
+          "metric_name": "relevance",
+          "score": 0.875,
+          "passed": true
+        },
+        {
+          "evaluator_name": "hallucination_detector",
+          "metric_name": "hallucination",
+          "score": 0.0714,
+          "passed": false
+        },
+        {
+          "evaluator_name": "completeness",
+          "metric_name": "completeness",
+          "score": 0.5,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_relevance",
+          "metric_name": "relevance",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "llm_judge_accuracy",
+          "metric_name": "accuracy",
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "evaluator_name": "instruction_following",
+          "metric_name": "instruction_following",
+          "score": 1.0,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

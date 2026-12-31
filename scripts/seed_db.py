@@ -7,6 +7,7 @@ Usage (from repository root, with backend/.venv activated and PostgreSQL running
 import asyncio
 import hashlib
 import json
+import selectors
 import sys
 from pathlib import Path
 
@@ -167,4 +168,10 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    if sys.platform == "win32":
+        asyncio.run(
+            main(),
+            loop_factory=lambda: asyncio.SelectorEventLoop(selectors.SelectSelector()),
+        )
+    else:
+        asyncio.run(main())

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   getRedTeamSummary,
@@ -54,6 +55,18 @@ export function useRedTeamFindings(
   params?: ListRedTeamFindingsParams,
   poll = false
 ) {
+  const queryClient = useQueryClient();
+  const prevPollRef = useRef(poll);
+
+  useEffect(() => {
+    if (prevPollRef.current && !poll && experimentId) {
+      void queryClient.invalidateQueries({
+        queryKey: ["redTeam", experimentId],
+      });
+    }
+    prevPollRef.current = poll;
+  }, [poll, experimentId, queryClient]);
+
   return useQuery({
     queryKey: experimentId
       ? redTeamKeys.findings(experimentId, params)
@@ -65,6 +78,18 @@ export function useRedTeamFindings(
 }
 
 export function useRedTeamSummary(experimentId: UUID | null, poll = false) {
+  const queryClient = useQueryClient();
+  const prevPollRef = useRef(poll);
+
+  useEffect(() => {
+    if (prevPollRef.current && !poll && experimentId) {
+      void queryClient.invalidateQueries({
+        queryKey: redTeamKeys.summary(experimentId),
+      });
+    }
+    prevPollRef.current = poll;
+  }, [poll, experimentId, queryClient]);
+
   return useQuery({
     queryKey: experimentId
       ? redTeamKeys.summary(experimentId)

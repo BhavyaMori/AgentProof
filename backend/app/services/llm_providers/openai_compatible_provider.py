@@ -116,9 +116,20 @@ class OpenAICompatibleProvider(BaseLLMProvider):
                 if response.status_code == 429
                 else f"PROVIDER_HTTP_{response.status_code}"
             )
+            reason = ""
+            try:
+                err_body = response.json()
+                if isinstance(err_body, dict):
+                    raw_err = err_body.get("error")
+                    if isinstance(raw_err, dict):
+                        raw_err = raw_err.get("message") or raw_err.get("code")
+                    if raw_err:
+                        reason = f" Detail: {str(raw_err)[:240]}"
+            except ValueError:
+                pass
             detail = sanitize_error_message(
                 f"Provider returned HTTP {response.status_code} "
-                f"for model '{self.model_identifier}'.",
+                f"for model '{self.model_identifier}'.{reason}",
                 api_key,
             )
             raise LLMProviderError(

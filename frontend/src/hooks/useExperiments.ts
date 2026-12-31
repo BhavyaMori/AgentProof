@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   cancelExperiment,
@@ -53,6 +54,18 @@ export function useExperimentRuns(
   params?: ListExperimentRunsParams,
   pollActive = false
 ) {
+  const queryClient = useQueryClient();
+  const prevPollActiveRef = useRef(pollActive);
+
+  useEffect(() => {
+    if (prevPollActiveRef.current && !pollActive && experimentId) {
+      void queryClient.invalidateQueries({
+        queryKey: ["experiments", experimentId, "runs"],
+      });
+    }
+    prevPollActiveRef.current = pollActive;
+  }, [pollActive, experimentId, queryClient]);
+
   return useQuery({
     queryKey: experimentId
       ? experimentKeys.runs(experimentId, params)

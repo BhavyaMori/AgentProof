@@ -280,6 +280,38 @@ Example comparison response item:
 }
 ```
 
-## Planned Endpoint Modules (Phase 8+)
+## Reports & Export (`/api/v1/reports`)
+> **Security, Path Safety & Graceful Degradation:**
+> - Generated artifacts are stored under `REPORTS_DIR` (default `./data/reports`) using UUID-based filenames only. Download paths are resolved and validated to remain inside `REPORTS_DIR` to prevent path traversal.
+> - Reports never expose secret values (only `api_key_env_var` names) and include only redacted red-team fields (`prompt_redacted`, `response_excerpt_redacted`).
+> - All non-finite floats (`NaN`, `Infinity`, `-Infinity`) are sanitized to `null` (JSON) or empty strings (CSV).
+> - If `weasyprint` native libraries are unavailable, `POST .../generate` with `format: "pdf"` returns `503` with `{ "detail": "...", "error_code": "PDF_ENGINE_UNAVAILABLE" }`.
 
-- `/reports`
+| Method | Path | Query Params / Body | Status |
+|--------|------|---------------------|--------|
+| `GET` | `/api/v1/reports/formats` | — (reports availability for `json`, `csv`, `html`, `pdf`) | `200` |
+| `POST` | `/api/v1/reports/experiments/{experiment_id}/generate` | `ReportGenerateRequest` JSON (`title`, `format`: `json`\|`csv`\|`html`\|`pdf`) | `201` / `404` / `503` |
+| `GET` | `/api/v1/reports` | `limit`, `offset`, `experiment_id`, `format` | `200` |
+| `GET` | `/api/v1/reports/{report_id}` | — | `200` / `404` |
+| `GET` | `/api/v1/reports/{report_id}/download` | — (`FileResponse` with `Content-Disposition: attachment`) | `200` / `404` |
+| `DELETE` | `/api/v1/reports/{report_id}` | — | `204` / `404` |
+
+### Example Report Requests
+```bash
+# Check available export formats (including runtime PDF engine status)
+curl http://localhost:8000/api/v1/reports/formats
+
+# Generate a self-contained dark-themed HTML audit report
+curl -X POST http://localhost:8000/api/v1/reports/experiments/<EXPERIMENT_ID>/generate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Customer Support Chatbot Audit v1.0",
+    "format": "html"
+  }'
+
+# Download generated report artifact
+curl -OJ http://localhost:8000/api/v1/reports/<REPORT_ID>/download
+
+# List archived reports filtered by format
+curl "http://localhost:8000/api/v1/reports?limit=20&offset=0&format=html"
+```

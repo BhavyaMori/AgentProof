@@ -10,6 +10,7 @@ from app.api.v1.endpoints import (
     health,
     models,
     red_team,
+    reports,
 )
 
 api_router = APIRouter()
@@ -20,3 +21,4 @@ api_router.include_router(experiments.router, prefix="/experiments", tags=["expe
 api_router.include_router(benchmarks.router, prefix="/benchmarks", tags=["benchmarks"])
 api_router.include_router(red_team.router, prefix="/red-team", tags=["red-team"])
 api_router.include_router(comparisons.router, prefix="/comparisons", tags=["comparisons"])
+api_router.include_router(reports.router, prefix="/reports", tags=["reports"])
