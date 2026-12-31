@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core Surfaces & Borders */
+  --ap-bg-canvas: #0B0F14;
+  --ap-bg-surface: #121821;
+  --ap-bg-elevated: #1A222E;
+  --ap-border-primary: #243041;
+
+  /* Typography */
+  --ap-text-primary: #E6EDF3;
+  --ap-text-secondary: #8B9BB4;
+
+  /* Brand Accent */
+  --ap-accent: #3B82F6;
+  --ap-accent-hover: #2563EB;
+
+  /* Semantic Status Palette */
+  --ap-status-success: #10B981;
+  --ap-status-warning: #F59E0B;
+  --ap-status-danger: #EF4444;
+  --ap-status-info: #6366F1;
+  --ap-status-cyan: #06B6D4;
+
+  /* Fonts */
+  --ap-font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --ap-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Border Radii */
+  --ap-radius-card: 12px;
+  --ap-radius-control: 8px;
+  --ap-radius-pill: 9999px;
+
+  /* Layout Shell */
+  --ap-sidebar-width: 240px;
+  --ap-header-height: 56px;
+  --ap-content-max-width: 1440px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--ap-bg-canvas);
+    color: var(--ap-text-primary);
+    font-family: var(--ap-font-sans);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--ap-font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
