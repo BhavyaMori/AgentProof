@@ -45,12 +45,37 @@
     background-color: var(--ap-bg-canvas);
     color: var(--ap-text-primary);
     font-family: var(--ap-font-sans);
+    min-height: 100%;
+  }
+
+  * {
+    border-color: var(--ap-border-primary);
   }
 
   code,
   pre,
+  kbd,
   .font-mono {
     font-family: var(--ap-font-mono);
+  }
+
+  /* Subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--ap-bg-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--ap-border-primary);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ap-text-secondary);
   }
 }
 

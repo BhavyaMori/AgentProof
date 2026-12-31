@@ -1,25 +1,24 @@
-/**
- * AgentProof root application shell placeholder.
- * Full navigation shell and 7 pages will be implemented in Phase 3.
- */
-function App(): JSX.Element {
+import { Navigate, Route, Routes } from "react-router-dom";
+import EvaluationCenterPage from "@/pages/EvaluationCenter";
+import ModelTestingPage from "@/pages/ModelTesting";
+import BenchmarkCenterPage from "@/pages/BenchmarkCenter";
+import RedTeamingPage from "@/pages/RedTeaming";
+import ModelComparisonPage from "@/pages/ModelComparison";
+import DatasetManagerPage from "@/pages/DatasetManager";
+import ReportsPage from "@/pages/Reports";
+
+export function App(): JSX.Element {
   return (
-    <main className="min-h-screen flex items-center justify-center p-6">
-      <div className="w-full max-w-lg rounded-[12px] border border-[var(--ap-border-primary)] bg-[var(--ap-bg-surface)] p-6">
-        <div className="flex items-center justify-between gap-4">
-          <h1 className="text-xl font-semibold tracking-tight text-[var(--ap-text-primary)]">
-            AgentProof
-          </h1>
-          <span className="rounded-full bg-[var(--ap-status-success)]/15 px-3 py-1 text-xs font-medium text-[var(--ap-status-success)]">
-            Phase 1 Ready
-          </span>
-        </div>
-        <p className="mt-2 text-sm text-[var(--ap-text-secondary)]">
-          AI Reliability, Evaluation &amp; Red-Teaming Platform — repository
-          scaffolding initialized.
-        </p>
-      </div>
-    </main>
+    <Routes>
+      <Route path="/" element={<EvaluationCenterPage />} />
+      <Route path="/testing" element={<ModelTestingPage />} />
+      <Route path="/benchmarks" element={<BenchmarkCenterPage />} />
+      <Route path="/red-teaming" element={<RedTeamingPage />} />
+      <Route path="/comparison" element={<ModelComparisonPage />} />
+      <Route path="/datasets" element={<DatasetManagerPage />} />
+      <Route path="/reports" element={<ReportsPage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 

@@ -1,44 +1,127 @@
 /**
  * Shared typed API client for AgentProof backend communication.
- * All requests MUST flow through this module (no raw fetch inside components).
+ * All network requests MUST flow through this module (no raw fetch inside components).
  */
 
-const API_BASE_URL: string =
-  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api/v1";
+import type { ApiErrorResponse, HealthResponse } from "@/types";
 
-export interface ApiErrorEnvelope {
-  detail: string;
-  error_code: string;
+const API_BASE_URL: string = (
+  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api/v1"
+).replace(/\/+$/, "");
+
+export class ApiError extends Error {
+  public readonly status: number;
+  public readonly errorCode: string;
+  public readonly detail: string;
+
+  constructor(status: number, errorCode: string, detail: string) {
+    super(detail);
+    this.name = "ApiError";
+    this.status = status;
+    this.errorCode = errorCode;
+    this.detail = detail;
+  }
 }
 
-export interface HealthResponse {
-  status: string;
-  service: string;
+export type QueryParamValue = string | number | boolean | null | undefined;
+
+export function buildQueryString(params?: Record<string, QueryParamValue>): string {
+  if (!params) {
+    return "";
+  }
+  const searchParams = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== null && value !== "") {
+      searchParams.append(key, String(value));
+    }
+  }
+  const encoded = searchParams.toString();
+  return encoded ? `?${encoded}` : "";
 }
 
-export async function apiRequest<T>(
+async function parseErrorResponse(response: Response): Promise<ApiError> {
+  const fallbackDetail = `Request failed with status ${response.status}`;
+  try {
+    const body = (await response.json()) as Partial<ApiErrorResponse>;
+    const detail = typeof body.detail === "string" ? body.detail : fallbackDetail;
+    const errorCode =
+      typeof body.error_code === "string" ? body.error_code : "HTTP_ERROR";
+    return new ApiError(response.status, errorCode, detail);
+  } catch {
+    return new ApiError(response.status, "HTTP_ERROR", fallbackDetail);
+  }
+}
+
+async function request<T>(
   path: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
+  isFormData = false
 ): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-    ...options,
-  });
+  const url = `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+  const headers = new Headers(options.headers);
+  if (!isFormData && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      ...options,
+      headers,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Unable to reach the AgentProof API.";
+    throw new ApiError(0, "NETWORK_ERROR", message);
+  }
 
   if (!response.ok) {
-    const fallback: ApiErrorEnvelope = {
-      detail: `Request failed with status ${response.status}`,
-      error_code: "HTTP_ERROR",
-    };
-    throw new Error(fallback.detail);
+    throw await parseErrorResponse(response);
+  }
+
+  if (response.status === 204) {
+    return undefined as T;
   }
 
   return (await response.json()) as T;
 }
 
+export function apiGet<T>(
+  path: string,
+  params?: Record<string, QueryParamValue>
+): Promise<T> {
+  return request<T>(`${path}${buildQueryString(params)}`, { method: "GET" });
+}
+
+export function apiPost<T>(path: string, body?: unknown): Promise<T> {
+  return request<T>(path, {
+    method: "POST",
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+}
+
+export function apiPatch<T>(path: string, body?: unknown): Promise<T> {
+  return request<T>(path, {
+    method: "PATCH",
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+}
+
+export function apiDelete<T = void>(path: string): Promise<T> {
+  return request<T>(path, { method: "DELETE" });
+}
+
+export function apiUpload<T>(path: string, formData: FormData): Promise<T> {
+  return request<T>(
+    path,
+    {
+      method: "POST",
+      body: formData,
+    },
+    true
+  );
+}
+
 export function getHealth(): Promise<HealthResponse> {
-  return apiRequest<HealthResponse>("/health");
+  return apiGet<HealthResponse>("/health");
 }
