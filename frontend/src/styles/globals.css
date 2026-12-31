@@ -41,11 +41,36 @@
 
 @layer base {
   html,
-  body {
+  body,
+  #root {
     background-color: var(--ap-bg-canvas);
     color: var(--ap-text-primary);
     font-family: var(--ap-font-sans);
-    min-height: 100%;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(6, 182, 212, 0.04), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: rgba(59, 130, 246, 0.28);
+    color: var(--ap-text-primary);
   }
 
   * {
@@ -57,28 +82,81 @@
   kbd,
   .font-mono {
     font-family: var(--ap-font-mono);
+    font-feature-settings: "liga" 0, "calt" 0;
   }
 
-  /* Subtle dark scrollbar */
+  /* Refined dark scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--ap-bg-canvas);
+    background: transparent;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--ap-border-primary);
+    background: rgba(139, 155, 180, 0.22);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--ap-text-secondary);
+    background: rgba(139, 155, 180, 0.42);
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(139, 155, 180, 0.22) transparent;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Shimmer loading animation for skeletons */
+@keyframes ap-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.ap-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--ap-bg-elevated) 25%,
+    rgba(36, 48, 65, 0.85) 50%,
+    var(--ap-bg-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: ap-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Global server request progress bar */
+@keyframes ap-progress-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(0%) scaleX(0.55);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.35);
+  }
+}
+
+.ap-progress-bar {
+  animation: ap-progress-indeterminate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-skeleton-shimmer,
+  .ap-progress-bar {
+    animation: none;
+  }
 }

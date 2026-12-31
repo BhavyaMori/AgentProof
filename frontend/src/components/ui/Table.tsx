@@ -8,7 +8,7 @@ export function TableContainer({
   return (
     <div
       className={cn(
-        "w-full overflow-x-auto rounded-card border border-border bg-surface",
+        "w-full overflow-x-auto rounded-card border border-border bg-surface shadow-card",
         className
       )}
       {...props}
@@ -74,7 +74,7 @@ export function TableHead({
   return (
     <th
       className={cn(
-        "px-4 py-3 text-xs font-medium uppercase tracking-wider text-muted whitespace-nowrap",
+        "px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted whitespace-nowrap",
         className
       )}
       {...props}

@@ -1,3 +1,4 @@
+import { MotionConfig } from "motion/react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import EvaluationCenterPage from "@/pages/EvaluationCenter";
 import ModelTestingPage from "@/pages/ModelTesting";
@@ -9,16 +10,18 @@ import ReportsPage from "@/pages/Reports";
 
 export function App(): JSX.Element {
   return (
-    <Routes>
-      <Route path="/" element={<EvaluationCenterPage />} />
-      <Route path="/testing" element={<ModelTestingPage />} />
-      <Route path="/benchmarks" element={<BenchmarkCenterPage />} />
-      <Route path="/red-teaming" element={<RedTeamingPage />} />
-      <Route path="/comparison" element={<ModelComparisonPage />} />
-      <Route path="/datasets" element={<DatasetManagerPage />} />
-      <Route path="/reports" element={<ReportsPage />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <MotionConfig reducedMotion="user">
+      <Routes>
+        <Route path="/" element={<EvaluationCenterPage />} />
+        <Route path="/testing" element={<ModelTestingPage />} />
+        <Route path="/benchmarks" element={<BenchmarkCenterPage />} />
+        <Route path="/red-teaming" element={<RedTeamingPage />} />
+        <Route path="/comparison" element={<ModelComparisonPage />} />
+        <Route path="/datasets" element={<DatasetManagerPage />} />
+        <Route path="/reports" element={<ReportsPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </MotionConfig>
   );
 }
 

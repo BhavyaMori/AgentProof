@@ -5,5 +5,6 @@ export * from "./MetricTile";
 export * from "./Table";
 export * from "./Modal";
 export * from "./Skeleton";
+export * from "./Loader";
 export * from "./EmptyState";
 export * from "./ErrorAlert";

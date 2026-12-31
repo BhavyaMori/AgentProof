@@ -24,13 +24,22 @@ export function MetricTile({
   return (
     <div
       className={cn(
-        "rounded-card border border-border bg-surface p-4 flex flex-col gap-2",
+        "group relative rounded-card border border-border bg-surface p-5 shadow-card flex flex-col gap-2.5 transition-all duration-200 hover:border-accent/40 hover:bg-elevated/40",
         className
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-muted">{label}</span>
-        {icon && <span className="text-muted" aria-hidden="true">{icon}</span>}
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+          {label}
+        </span>
+        {icon && (
+          <span
+            className="flex h-7 w-7 items-center justify-center rounded-control border border-border bg-elevated/70 text-muted transition-colors duration-200 group-hover:border-accent/30 group-hover:text-accent"
+            aria-hidden="true"
+          >
+            {icon}
+          </span>
+        )}
       </div>
       <div className="flex items-baseline justify-between gap-2">
         <span className="font-mono text-2xl font-semibold tracking-tight text-foreground tabular-nums">
@@ -38,7 +47,9 @@ export function MetricTile({
         </span>
         {delta && <Badge variant={badgeVariant}>{delta}</Badge>}
       </div>
-      {sublabel && <span className="text-xs text-muted">{sublabel}</span>}
+      {sublabel && (
+        <span className="text-xs leading-snug text-muted">{sublabel}</span>
+      )}
     </div>
   );
 }

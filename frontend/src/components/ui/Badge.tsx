@@ -42,7 +42,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-pill border px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1.5 rounded-pill border px-2.5 py-0.5 text-[11px] font-medium tracking-wide",
         VARIANT_CLASSES[variant],
         className
       )}
@@ -50,7 +50,11 @@ export function Badge({
     >
       {dot && (
         <span
-          className={cn("h-1.5 w-1.5 rounded-full", DOT_CLASSES[variant])}
+          className={cn(
+            "h-1.5 w-1.5 rounded-full",
+            DOT_CLASSES[variant],
+            (variant === "accent" || variant === "success") && "animate-pulse"
+          )}
           aria-hidden="true"
         />
       )}

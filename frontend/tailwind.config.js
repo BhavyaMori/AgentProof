@@ -39,6 +39,10 @@ export default {
       maxWidth: {
         content: "var(--ap-content-max-width)",
       },
+      boxShadow: {
+        card: "inset 0 1px 0 0 rgba(230, 237, 243, 0.04)",
+        "accent-glow": "0 0 0 1px rgba(59, 130, 246, 0.3), 0 0 20px -4px rgba(59, 130, 246, 0.25)",
+      },
     },
   },
   plugins: [],

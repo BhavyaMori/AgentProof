@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-card border border-border bg-surface",
+        "rounded-card border border-border bg-surface shadow-card transition-colors duration-200 hover:border-border/90",
         className
       )}
       {...props}
@@ -22,7 +22,10 @@ export function CardHeader({
 }: HTMLAttributes<HTMLDivElement>): JSX.Element {
   return (
     <div
-      className={cn("flex flex-col gap-1 border-b border-border px-6 py-4", className)}
+      className={cn(
+        "flex flex-col gap-1 border-b border-border/80 px-6 py-4",
+        className
+      )}
       {...props}
     />
   );
@@ -34,7 +37,10 @@ export function CardTitle({
 }: HTMLAttributes<HTMLHeadingElement>): JSX.Element {
   return (
     <h2
-      className={cn("text-sm font-semibold tracking-tight text-foreground", className)}
+      className={cn(
+        "text-[15px] font-semibold tracking-tight text-foreground",
+        className
+      )}
       {...props}
     />
   );
@@ -45,7 +51,10 @@ export function CardDescription({
   ...props
 }: HTMLAttributes<HTMLParagraphElement>): JSX.Element {
   return (
-    <p className={cn("text-xs text-muted", className)} {...props} />
+    <p
+      className={cn("text-xs leading-relaxed text-muted", className)}
+      {...props}
+    />
   );
 }
 

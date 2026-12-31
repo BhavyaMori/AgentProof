@@ -27,12 +27,14 @@ export function EmptyState({
       )}
     >
       <div
-        className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-elevated text-accent"
+        className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-elevated text-accent shadow-accent-glow"
         aria-hidden="true"
       >
         {icon}
       </div>
-      <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+      <h3 className="text-sm font-semibold tracking-tight text-foreground">
+        {title}
+      </h3>
       <p className="mt-1.5 max-w-md text-xs leading-relaxed text-muted">
         {description}
       </p>
